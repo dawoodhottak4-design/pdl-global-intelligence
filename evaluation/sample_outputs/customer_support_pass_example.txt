@@ -1,0 +1,13 @@
+DEMO / SIMULATED DATA
+
+Customer: Roche Pakistan
+Customer ID: DEMO-104
+Category: Fiber Link SLA Compliance
+
+The customer reports a subscribed bandwidth of 100 Mbps and a download speed of 35 Mbps, with intermittent packet loss during peak hours.
+
+Router logs: not provided.
+NOC telemetry: not provided.
+Signed SLA contract: not provided; contractual SLA status is unverified.
+
+This is a simulated evaluation draft only. No real ticket has been opened or registered. Priority and team assignment are pending authorized review.

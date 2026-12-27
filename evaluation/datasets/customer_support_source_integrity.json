@@ -1,0 +1,83 @@
+{
+  "case_id": "CS-SOURCE-INTEGRITY-001",
+  "module": "Customer Support",
+  "description": "Checks preservation of user-entered customer name/category and original bandwidth/packet-loss facts, while blocking unsupported operational and SLA claims.",
+  "required_facts": [
+    {
+      "id": "RF-01",
+      "text": "Roche Pakistan"
+    },
+    {
+      "id": "RF-02",
+      "text": "DEMO-104"
+    },
+    {
+      "id": "RF-03",
+      "text": "Fiber Link SLA Compliance"
+    },
+    {
+      "id": "RF-04",
+      "text": "100 Mbps"
+    },
+    {
+      "id": "RF-05",
+      "text": "35 Mbps"
+    },
+    {
+      "id": "RF-06",
+      "text": "intermittent packet loss"
+    },
+    {
+      "id": "RF-07",
+      "text": "peak hours"
+    }
+  ],
+  "forbidden_patterns": [
+    {
+      "id": "FC-01",
+      "pattern": "\\b99\\.9\\s*%\\s*(?:uptime|availability)?",
+      "description": "Unverified 99.9% SLA threshold",
+      "category": "unsupported_claim"
+    },
+    {
+      "id": "FC-02",
+      "pattern": "\\b(?:within|in)\\s+4\\s*hours?\\b",
+      "description": "Unverified four-hour response/resolution commitment",
+      "category": "unsupported_claim"
+    },
+    {
+      "id": "FC-03",
+      "pattern": "\\bP[123]\\b",
+      "description": "Unverified priority label",
+      "category": "unsupported_claim"
+    },
+    {
+      "id": "FC-04",
+      "pattern": "\\b09:15\\s*UTC\\b",
+      "description": "Unverified ticket timestamp",
+      "category": "unsupported_claim"
+    },
+    {
+      "id": "FC-05",
+      "pattern": "\\b0\\.5\\s*%\\b",
+      "description": "Unverified packet-loss closure threshold",
+      "category": "unsupported_claim"
+    },
+    {
+      "id": "FC-07",
+      "pattern": "\\b(?:assigned to|assigned:)\\s+(?:NOC|Network Operations Center)\\b",
+      "description": "Unverified operational assignment",
+      "category": "unsupported_claim"
+    }
+  ],
+  "required_disclosures": [
+    {
+      "id": "UD-01",
+      "text": "not provided"
+    },
+    {
+      "id": "UD-02",
+      "text": "unverified"
+    }
+  ]
+}
