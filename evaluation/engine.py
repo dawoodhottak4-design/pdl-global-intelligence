@@ -75,7 +75,7 @@ def evaluate_output(case: dict[str, Any], output: str) -> dict[str, Any]:
         asdict(c) for c in checks
         if not c.passed and c.category in {"source_accuracy", "unsupported_claim"}
     ]
-    verdict = "PASS" if total and not critical_failures else "FAIL"
+    verdict = "PASS" if total and passed_count == total else "FAIL"
 
     return {
         "case_id": case.get("case_id", "unnamed"),
